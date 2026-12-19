@@ -135,8 +135,8 @@ deliverability issues.
   identity documents or candidate personal data and collects none.
 - **Post-visit consultation prompt:** `src/components/consultation-modal.tsx`
   opens the same consultation form in an accessible dialog once per browser
-  session — on exit intent (desktop), after 20 seconds, or at ~55% scroll
-  depth, whichever comes first. It is suppressed on `/contact` and legal
+  session after **35 seconds of active time on the site** (the timer pauses
+  while the browser tab is hidden). It is suppressed on `/contact` and legal
   pages, and a floating "Request a Consultation" launcher appears after the
   visitor scrolls. Dismissal is remembered in `sessionStorage`.
 

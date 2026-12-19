@@ -16,6 +16,7 @@ import { LogoMark } from "./logo";
 import { site } from "@/lib/site";
 
 const SESSION_KEY = "tv-consultation-prompt";
+const AUTO_OPEN_DELAY_MS = 35000;
 const EXCLUDED_PREFIXES = ["/contact", "/privacy-policy", "/terms"];
 
 export function ConsultationModal() {
@@ -43,7 +44,8 @@ export function ConsultationModal() {
     }
   }, []);
 
-  // Automatic trigger: exit intent (desktop), scroll depth, or time on page.
+  // Automatic trigger: opens once per session after 35 seconds of active
+  // time on the site (paused while the browser tab is hidden).
   useEffect(() => {
     if (excluded) return;
 
@@ -55,38 +57,50 @@ export function ConsultationModal() {
       // ignore storage failures
     }
 
-    const autoOpen = () => {
-      if (seenRef.current || openRef.current) return;
-      markSeen();
-      setOpen(true);
-    };
-
-    const timer = window.setTimeout(autoOpen, 20000);
-
-    const onScroll = () => {
-      const scrollable =
-        document.documentElement.scrollHeight - window.innerHeight;
-      const depth = scrollable > 0 ? window.scrollY / scrollable : 0;
-      setLauncherVisible(window.scrollY > 620);
-      if (depth >= 0.55 && window.scrollY > 600) {
-        autoOpen();
-      }
-    };
-
-    const onMouseOut = (event: MouseEvent) => {
-      if (event.relatedTarget || event.clientY > 0) return;
-      if (window.matchMedia("(pointer: fine)").matches) {
-        autoOpen();
-      }
-    };
-
+    const onScroll = () => setLauncherVisible(window.scrollY > 620);
     window.addEventListener("scroll", onScroll, { passive: true });
-    document.addEventListener("mouseout", onMouseOut);
+
+    if (seenRef.current) {
+      return () => window.removeEventListener("scroll", onScroll);
+    }
+
+    let remaining = AUTO_OPEN_DELAY_MS;
+    let startedAt = 0;
+    let timer: number | undefined;
+
+    const startTimer = () => {
+      if (document.hidden || seenRef.current || openRef.current) return;
+      startedAt = Date.now();
+      timer = window.setTimeout(() => {
+        timer = undefined;
+        if (seenRef.current || openRef.current) return;
+        markSeen();
+        setOpen(true);
+      }, remaining);
+    };
+
+    const pauseTimer = () => {
+      if (timer === undefined) return;
+      window.clearTimeout(timer);
+      timer = undefined;
+      remaining = Math.max(0, remaining - (Date.now() - startedAt));
+    };
+
+    const onVisibilityChange = () => {
+      if (document.hidden) {
+        pauseTimer();
+      } else {
+        startTimer();
+      }
+    };
+
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    startTimer();
 
     return () => {
-      window.clearTimeout(timer);
+      if (timer !== undefined) window.clearTimeout(timer);
       window.removeEventListener("scroll", onScroll);
-      document.removeEventListener("mouseout", onMouseOut);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
     };
   }, [excluded, markSeen]);
 
