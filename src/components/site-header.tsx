@@ -116,7 +116,7 @@ export function SiteHeader() {
           <Logo />
 
           {/* Desktop nav */}
-          <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
+          <nav aria-label="Primary" className="hidden items-center gap-1 xl:flex">
             {primaryNav.map((item) => {
               const active = isActive(item.href);
               if ("hasDropdown" in item && item.hasDropdown) {
@@ -134,7 +134,7 @@ export function SiteHeader() {
                       aria-haspopup="true"
                       onClick={() => setServicesOpen((open) => !open)}
                       className={cn(
-                        "inline-flex items-center gap-1 rounded-lg px-3.5 py-2 text-[14px] font-semibold transition-colors",
+                        "inline-flex items-center gap-1 whitespace-nowrap rounded-lg px-3 py-2 text-[13.5px] font-semibold transition-colors xl:px-3.5 xl:text-[14px]",
                         active
                           ? "text-teal-700"
                           : "text-charcoal hover:text-teal-700"
@@ -192,7 +192,7 @@ export function SiteHeader() {
                   key={item.href}
                   href={item.href}
                   className={cn(
-                    "rounded-lg px-3.5 py-2 text-[14px] font-semibold transition-colors",
+                    "whitespace-nowrap rounded-lg px-3 py-2 text-[13.5px] font-semibold transition-colors xl:px-3.5 xl:text-[14px]",
                     active
                       ? "text-teal-700"
                       : "text-charcoal hover:text-teal-700"
@@ -214,7 +214,7 @@ export function SiteHeader() {
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileOpen}
               aria-controls="mobile-menu"
-              className="inline-flex size-11 items-center justify-center rounded-xl border border-slate-200 text-navy transition-colors hover:bg-mist lg:hidden"
+              className="inline-flex size-11 items-center justify-center rounded-xl border border-slate-200 text-navy transition-colors hover:bg-mist xl:hidden"
             >
               {mobileOpen ? (
                 <X className="size-5" />
@@ -230,7 +230,7 @@ export function SiteHeader() {
       {mobileOpen ? (
         <div
           id="mobile-menu"
-          className="fixed inset-x-0 bottom-0 top-[108px] z-40 overflow-y-auto border-t border-slate-200 bg-white lg:hidden"
+          className="fixed inset-x-0 bottom-0 top-[108px] z-40 overflow-y-auto border-t border-slate-200 bg-white xl:hidden"
         >
           <div className="wrap flex min-h-full flex-col py-5">
             <nav aria-label="Mobile" className="flex flex-col gap-0.5">

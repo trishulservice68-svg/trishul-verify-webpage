@@ -42,6 +42,7 @@ export const primaryNav = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about" },
   { label: "Services", href: "/services", hasDropdown: true },
+  { label: "Technology", href: "/technology" },
   { label: "Industries", href: "/industries" },
   { label: "How It Works", href: "/how-it-works" },
   { label: "Contact Us", href: "/contact" },

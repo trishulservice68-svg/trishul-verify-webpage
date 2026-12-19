@@ -8,7 +8,9 @@ import {
   HeartHandshake,
   Lock,
   ShieldCheck,
+  Sparkles,
   Target,
+  UserCheck,
 } from "lucide-react";
 import { PageHero } from "@/components/page-hero";
 import { SectionHeading } from "@/components/section-heading";
@@ -237,6 +239,94 @@ export default function AboutPage() {
               </Reveal>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Technology & AI */}
+      <section className="relative overflow-hidden bg-navy py-20 text-white sm:py-24">
+        <div
+          className="bg-grid pointer-events-none absolute inset-0 opacity-60"
+          aria-hidden="true"
+        />
+        <div
+          className="animate-drift pointer-events-none absolute -right-24 top-1/4 size-[420px] rounded-full bg-teal/10 blur-[110px]"
+          aria-hidden="true"
+        />
+        <div className="wrap relative grid items-center gap-12 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
+          <Reveal>
+            <SectionHeading
+              dark
+              eyebrow="Technology & AI"
+              title="Human-led verification, powered by intelligent workflows."
+              description="We believe technology should make verification more consistent and transparent — not less accountable. AI-assisted tools handle detail-heavy work while trained analysts own every finding."
+            />
+            <div className="mt-6 grid gap-4 text-[15px] leading-relaxed text-slate-300">
+              <p>
+                From structured document reading and CV consistency checks to
+                workflow coordination and follow-ups, AI assistance helps us
+                surface details that need a closer look and keep multi-step
+                checks moving.
+              </p>
+              <p>
+                Every flagged item is reviewed by a verification analyst and
+                confirmed with the relevant source before it appears in a
+                report. Our outcomes rest on evidence and human judgment.
+              </p>
+            </div>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button asChild>
+                <Link href="/technology">
+                  Explore AI &amp; technology
+                  <ArrowRight className="size-4" aria-hidden="true" />
+                </Link>
+              </Button>
+              <Button asChild variant="outlineLight">
+                <Link href="/how-it-works">How our process works</Link>
+              </Button>
+            </div>
+          </Reveal>
+
+          <Reveal delay={0.1}>
+            <div className="grid gap-4 sm:grid-cols-2">
+              {[
+                {
+                  icon: Sparkles,
+                  title: "AI-assisted checks",
+                  text: "Document reading, CV consistency checks and workflow coordination surface details earlier.",
+                },
+                {
+                  icon: UserCheck,
+                  title: "Analyst-confirmed findings",
+                  text: "Every flagged item is reviewed and confirmed with the relevant source by a trained analyst.",
+                },
+                {
+                  icon: ShieldCheck,
+                  title: "Guardrails & accountability",
+                  text: "AI acts as decision support only. Hiring decisions remain with our clients and human review.",
+                },
+                {
+                  icon: CheckCircle2,
+                  title: "Source-confirmed reporting",
+                  text: "Reports reflect what was verified at source, with discrepancies and limitations clearly noted.",
+                },
+              ].map((item) => (
+                <div
+                  key={item.title}
+                  className="rounded-2xl border border-white/10 bg-white/[0.05] p-6 transition-colors duration-300 hover:border-teal/30 hover:bg-white/[0.08]"
+                >
+                  <span className="flex size-11 items-center justify-center rounded-xl bg-teal/15 text-teal-300">
+                    <item.icon className="size-5" aria-hidden="true" />
+                  </span>
+                  <h3 className="mt-4 font-display text-[16.5px] font-bold text-white">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 text-[13.5px] leading-relaxed text-slate-400">
+                    {item.text}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </Reveal>
         </div>
       </section>
 

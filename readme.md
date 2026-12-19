@@ -133,6 +133,12 @@ deliverability issues.
   with a `mailto:contact@trishulverify.com` fallback.
 - **No sensitive documents:** the form explicitly warns users not to submit
   identity documents or candidate personal data and collects none.
+- **Post-visit consultation prompt:** `src/components/consultation-modal.tsx`
+  opens the same consultation form in an accessible dialog once per browser
+  session — on exit intent (desktop), after 20 seconds, or at ~55% scroll
+  depth, whichever comes first. It is suppressed on `/contact` and legal
+  pages, and a floating "Request a Consultation" launcher appears after the
+  visitor scrolls. Dismissal is remembered in `sessionStorage`.
 
 > Note: the in-memory rate limiter is per server instance. On serverless
 > platforms it slows casual abuse but is not a distributed rate limiter; if
@@ -155,6 +161,7 @@ src/
     about/page.tsx          About Us
     services/page.tsx       Services overview
     services/[slug]/page.tsx Service detail pages (13, statically generated)
+    technology/page.tsx     AI & Technology (workflow, capabilities, responsible AI)
     industries/page.tsx     Industries we serve (10 sectors)
     how-it-works/page.tsx   Six-stage process
     contact/page.tsx        Contact details, form, Google Map
@@ -167,7 +174,8 @@ src/
     icon.svg                Favicon (shield + trident mark)
     globals.css             Tailwind v4 theme, tokens, base styles
     api/contact/route.ts    Contact form email handler
-  components/               Header, footer, hero, dashboard preview, form, UI
+  components/               Header, footer, hero, dashboard preview, form,
+                            technology showcase, consultation modal, UI
   lib/
     site.ts                 Brand, contact details, address, navigation
     services.ts             All 13 services (content + SEO fields)

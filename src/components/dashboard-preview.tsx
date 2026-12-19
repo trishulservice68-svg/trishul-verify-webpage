@@ -9,6 +9,7 @@ import {
   ShieldCheck,
   Fingerprint,
   LockKeyhole,
+  Sparkles,
   UserRound,
 } from "lucide-react";
 import type { ComponentType } from "react";
@@ -81,8 +82,12 @@ export function DashboardPreview() {
       {/* Main dashboard card */}
       <div className="relative overflow-hidden rounded-2xl border border-white/15 bg-white shadow-[0_40px_90px_-30px_rgba(0,0,0,0.65)]">
         {/* Top bar */}
-        <div className="flex items-center justify-between gap-3 border-b border-white/10 bg-navy-900 px-4 py-3.5 sm:px-5">
-          <div className="flex items-center gap-2.5">
+        <div className="relative flex items-center justify-between gap-3 overflow-hidden border-b border-white/10 bg-navy-900 px-4 py-3.5 sm:px-5">
+          <span
+            className="scan-sweep pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/10 to-transparent"
+            aria-hidden="true"
+          />
+          <div className="relative flex items-center gap-2.5">
             <LogoMark className="h-7 w-auto" />
             <div className="leading-tight">
               <p className="text-[13px] font-bold text-white">Verification Overview</p>
@@ -123,7 +128,7 @@ export function DashboardPreview() {
               <span>3 of 5 checks verified</span>
             </div>
             <div className="h-2 overflow-hidden rounded-full bg-slate-200">
-              <div className="h-full w-[60%] rounded-full bg-gradient-to-r from-teal-600 to-teal" />
+              <div className="progress-fill h-full w-[60%] rounded-full bg-gradient-to-r from-teal-600 to-teal" />
             </div>
           </div>
         </div>
@@ -146,7 +151,7 @@ export function DashboardPreview() {
                   {check.progress ? (
                     <div className="mt-1.5 h-1 w-full max-w-[150px] overflow-hidden rounded-full bg-slate-100">
                       <div
-                        className="h-full rounded-full bg-teal/70"
+                        className="progress-fill h-full rounded-full bg-teal/70"
                         style={{ width: `${check.progress}%` }}
                       />
                     </div>
@@ -161,6 +166,14 @@ export function DashboardPreview() {
               </div>
             );
           })}
+        </div>
+
+        {/* AI-assisted consistency note */}
+        <div className="flex items-center gap-2 border-t border-slate-100 bg-teal/[0.045] px-4 py-2.5 sm:px-5">
+          <Sparkles className="size-3.5 shrink-0 text-teal-600" aria-hidden="true" />
+          <p className="text-[10.5px] font-medium leading-snug text-slate-600">
+            AI-assisted consistency check completed — routed for analyst review.
+          </p>
         </div>
 
         {/* Bottom strip */}
@@ -188,8 +201,12 @@ export function DashboardPreview() {
 
       {/* Floating card: status */}
       <div className="absolute -right-3 -top-4 hidden animate-[float_7s_ease-in-out_infinite_1s] items-center gap-2 rounded-xl border border-white/15 bg-navy-900/95 px-3 py-2.5 shadow-2xl backdrop-blur sm:-right-8 sm:-top-14 lg:flex">
-        <span className="flex size-8 items-center justify-center rounded-full bg-teal/15 text-teal-300">
+        <span className="relative flex size-8 items-center justify-center rounded-full bg-teal/15 text-teal-300">
           <CircleDashed className="size-4.5" />
+          <span
+            className="pulse-ring absolute inset-0 rounded-full border border-teal/50"
+            aria-hidden="true"
+          />
         </span>
         <div className="leading-tight">
           <p className="text-[11px] font-bold text-white">Status tracking</p>

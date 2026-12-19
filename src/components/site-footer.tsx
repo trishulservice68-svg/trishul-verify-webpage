@@ -8,6 +8,7 @@ const quickLinks = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about" },
   { label: "All Services", href: "/services" },
+  { label: "AI & Technology", href: "/technology" },
   { label: "Industries We Serve", href: "/industries" },
   { label: "How It Works", href: "/how-it-works" },
   { label: "Contact Us", href: "/contact" },

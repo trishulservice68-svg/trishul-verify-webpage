@@ -10,21 +10,26 @@ import {
   Code2,
   Eye,
   Factory,
+  FileCheck2,
   Headphones,
   HeartHandshake,
   HeartPulse,
   Landmark,
   Layers,
   Lock,
+  LockKeyhole,
   Mail,
-  MapPin,
   MessageCircle,
+  ScanLine,
   ShieldCheck,
   ShoppingBag,
   Sparkles,
   Target,
   Truck,
+  UserCheck,
   Users,
+  Workflow,
+  type LucideIcon,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -34,10 +39,22 @@ import { DashboardPreview } from "@/components/dashboard-preview";
 import { ServiceIcon } from "@/components/service-icon";
 import { CtaBand } from "@/components/cta-band";
 import { FaqAccordion } from "@/components/faq-accordion";
+import { CheckMarquee } from "@/components/check-marquee";
+import { CountUp } from "@/components/count-up";
+import { TechnologyShowcase } from "@/components/technology-showcase";
 import { services } from "@/lib/services";
-import { industries, processStages, differentiators, faqs } from "@/lib/content";
+import {
+  aiCapabilities,
+  differentiators,
+  faqs,
+  industries,
+  processStages,
+  solutionTeams,
+  type AiCapability,
+  type Differentiator,
+  type SolutionTeam,
+} from "@/lib/content";
 import { site } from "@/lib/site";
-import type { Differentiator } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: {
@@ -45,7 +62,7 @@ export const metadata: Metadata = {
       "Trishul Verify | Background Verification Company in Mumbai, India",
   },
   description:
-    "Trishul Verify provides reliable, structured and confidential background verification and employee screening services in Mumbai and across India — identity, employment, education, address and criminal record verification.",
+    "Trishul Verify provides reliable, structured and confidential background verification and employee screening services in Mumbai and across India — combining AI-assisted workflows with human-verified outcomes across identity, employment, education, address and criminal record checks.",
   alternates: { canonical: "/" },
 };
 
@@ -72,6 +89,24 @@ const industryIcons = {
   shield: ShieldCheck,
   briefcase: Briefcase,
 } as const;
+
+const capabilityIcons: Record<AiCapability["icon"], LucideIcon> = {
+  scan: ScanLine,
+  fileCheck: FileCheck2,
+  workflow: Workflow,
+  userCheck: UserCheck,
+  shield: ShieldCheck,
+  lock: LockKeyhole,
+};
+
+const solutionIcons: Record<SolutionTeam["icon"], LucideIcon> = {
+  briefcase: Briefcase,
+  users: Users,
+  landmark: Landmark,
+  factory: Factory,
+  clipboardCheck: ClipboardCheck,
+  sparkles: Sparkles,
+};
 
 const featuredServiceSlugs = [
   "identity-verification",
@@ -122,18 +157,22 @@ export default function HomePage() {
       <section className="relative overflow-hidden bg-navy text-white">
         <div className="bg-grid pointer-events-none absolute inset-0 opacity-70" aria-hidden="true" />
         <div
-          className="pointer-events-none absolute -left-40 top-[-10rem] size-[560px] rounded-full bg-teal/15 blur-[130px]"
+          className="animate-drift pointer-events-none absolute -left-40 top-[-10rem] size-[560px] rounded-full bg-teal/15 blur-[130px]"
           aria-hidden="true"
         />
         <div
-          className="pointer-events-none absolute -right-32 bottom-[-14rem] size-[520px] rounded-full bg-navy-700/70 blur-[120px]"
+          className="animate-drift-slow pointer-events-none absolute -right-32 bottom-[-14rem] size-[520px] rounded-full bg-navy-700/70 blur-[120px]"
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute left-1/2 top-0 h-px w-2/3 -translate-x-1/2 bg-gradient-to-r from-transparent via-teal/50 to-transparent"
           aria-hidden="true"
         />
         <div className="wrap relative grid grid-cols-1 items-center gap-14 py-16 sm:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 lg:py-24 xl:py-28">
           <div>
             <Badge className="border-white/15 bg-white/[0.07] text-teal-300 backdrop-blur">
-              <MapPin className="size-3.5" aria-hidden="true" />
-              Mumbai, India · Background Verification &amp; Employee Screening
+              <Sparkles className="size-3.5 text-teal-300" aria-hidden="true" />
+              AI-assisted workflows · Human-verified outcomes
             </Badge>
             <h1 className="mt-6 font-display text-[2.6rem] font-extrabold leading-[1.06] tracking-tight text-balance sm:text-5xl lg:text-[3.55rem] xl:text-[3.9rem]">
               Make Every Hiring Decision with{" "}
@@ -160,8 +199,8 @@ export default function HomePage() {
             <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2.5 text-[13px] font-medium text-slate-300">
               {[
                 "Consent-led verification",
+                "Human-reviewed outcomes",
                 "Confidential handling",
-                "Structured quality review",
               ].map((item) => (
                 <li key={item} className="inline-flex items-center gap-2">
                   <CheckCircle2
@@ -172,6 +211,16 @@ export default function HomePage() {
                 </li>
               ))}
             </ul>
+            <Link
+              href="/technology"
+              className="group mt-6 inline-flex items-center gap-1.5 text-[13px] font-bold text-teal-300 transition-colors hover:text-white"
+            >
+              See how AI supports our verification workflow
+              <ArrowRight
+                className="size-3.5 transition-transform group-hover:translate-x-1"
+                aria-hidden="true"
+              />
+            </Link>
           </div>
 
           <Reveal delay={0.1} y={22}>
@@ -182,27 +231,46 @@ export default function HomePage() {
         {/* Capability strip */}
         <div className="relative border-t border-white/10 bg-navy-950/50 backdrop-blur-sm">
           <div className="wrap grid grid-cols-2 divide-x divide-white/10 lg:grid-cols-4">
-            {[
-              { value: "13", label: "Verification services" },
-              { value: "10", label: "Industries supported" },
-              { value: "Consent-first", label: "Candidate process" },
-              { value: "Mumbai-based", label: "Pan-India coordination" },
-            ].map((item) => (
-              <div
-                key={item.label}
-                className="flex flex-col items-center justify-center gap-1 px-3 py-5 text-center sm:py-6"
-              >
-                <span className="font-display text-lg font-extrabold text-white sm:text-xl">
-                  {item.value}
-                </span>
-                <span className="text-[11.5px] font-medium uppercase tracking-[0.12em] text-slate-400">
-                  {item.label}
-                </span>
-              </div>
-            ))}
+            <div className="flex flex-col items-center justify-center gap-1 px-3 py-5 text-center sm:py-6">
+              <CountUp
+                value={13}
+                className="font-display text-lg font-extrabold text-white sm:text-xl"
+              />
+              <span className="text-[11.5px] font-medium uppercase tracking-[0.12em] text-slate-400">
+                Verification services
+              </span>
+            </div>
+            <div className="flex flex-col items-center justify-center gap-1 px-3 py-5 text-center sm:py-6">
+              <CountUp
+                value={10}
+                className="font-display text-lg font-extrabold text-white sm:text-xl"
+              />
+              <span className="text-[11.5px] font-medium uppercase tracking-[0.12em] text-slate-400">
+                Industries supported
+              </span>
+            </div>
+            <div className="flex flex-col items-center justify-center gap-1 px-3 py-5 text-center sm:py-6">
+              <CountUp
+                value={6}
+                className="font-display text-lg font-extrabold text-white sm:text-xl"
+              />
+              <span className="text-[11.5px] font-medium uppercase tracking-[0.12em] text-slate-400">
+                Process stages
+              </span>
+            </div>
+            <div className="flex flex-col items-center justify-center gap-1 px-3 py-5 text-center sm:py-6">
+              <span className="font-display text-lg font-extrabold text-white sm:text-xl">
+                Consent-first
+              </span>
+              <span className="text-[11.5px] font-medium uppercase tracking-[0.12em] text-slate-400">
+                Candidate process
+              </span>
+            </div>
           </div>
         </div>
       </section>
+
+      <CheckMarquee dark />
 
       {/* ================= COMPANY INTRO ================= */}
       <section className="bg-white py-20 sm:py-24">
@@ -221,9 +289,10 @@ export default function HomePage() {
                 and documenting every outcome transparently.
               </p>
               <p>
-                Our approach is simple: consent comes first, findings are
-                reviewed before delivery, and every report clearly states
-                what was verified and any limitations that apply.
+                Our approach is simple: consent comes first, AI-assisted
+                checks help surface inconsistencies early, trained analysts
+                confirm every finding at source, and every report clearly
+                states what was verified and any limitations that apply.
               </p>
             </div>
             <div className="mt-8 flex flex-wrap gap-3">
@@ -248,28 +317,28 @@ export default function HomePage() {
                   text: "Defined workflows, clear ownership and follow-up discipline on every check.",
                 },
                 {
-                  icon: ShieldCheck,
-                  title: "Quality review",
-                  text: "Source responses reconciled against declared details before report release.",
+                  icon: Sparkles,
+                  title: "AI-assisted consistency checks",
+                  text: "Declared details are compared across documents and records to surface mismatches early.",
+                },
+                {
+                  icon: UserCheck,
+                  title: "Human quality review",
+                  text: "Trained analysts reconcile source responses against declared details before report release.",
                 },
                 {
                   icon: Lock,
                   title: "Confidential handling",
                   text: "Sensitive candidate information with restricted access and secure practices.",
                 },
-                {
-                  icon: Eye,
-                  title: "Transparent reporting",
-                  text: "Clear outcome categories so your team understands every finding.",
-                },
               ].map((item, index) => (
                 <div
                   key={item.title}
-                  className={`rounded-2xl border border-slate-200/80 bg-white p-6 shadow-card ${
+                  className={`group rounded-2xl border border-slate-200/80 bg-white p-6 shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:border-teal/35 hover:shadow-lift ${
                     index % 2 === 1 ? "sm:translate-y-6" : ""
                   }`}
                 >
-                  <span className="flex size-11 items-center justify-center rounded-xl bg-navy text-teal-300">
+                  <span className="flex size-11 items-center justify-center rounded-xl bg-navy text-teal-300 transition-colors duration-300 group-hover:bg-teal group-hover:text-navy-950">
                     <item.icon className="size-5" aria-hidden="true" />
                   </span>
                   <h3 className="mt-4 font-display text-[17px] font-bold text-navy">
@@ -285,8 +354,91 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* ================= AI & TECHNOLOGY ================= */}
+      <section className="relative overflow-hidden bg-mist py-20 sm:py-24">
+        <div
+          className="bg-grid-dark pointer-events-none absolute inset-0 opacity-60"
+          aria-hidden="true"
+        />
+        <div className="wrap relative">
+          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+            <Reveal>
+              <SectionHeading
+                eyebrow="AI & technology"
+                title="Intelligence in the workflow. Human judgment in every report."
+                description="Trishul Verify pairs structured verification expertise with AI-assisted workflows — surfacing inconsistencies earlier, keeping coordination on track and freeing our analysts to focus on verifying facts at source."
+              />
+            </Reveal>
+            <Reveal delay={0.1}>
+              <Button asChild variant="navy" className="shrink-0">
+                <Link href="/technology">
+                  Explore our technology
+                  <ArrowRight className="size-4" aria-hidden="true" />
+                </Link>
+              </Button>
+            </Reveal>
+          </div>
+
+          <Reveal delay={0.08} className="mt-12">
+            <TechnologyShowcase />
+          </Reveal>
+
+          <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {aiCapabilities.map((capability, index) => {
+              const Icon = capabilityIcons[capability.icon];
+              return (
+                <Reveal key={capability.title} delay={(index % 3) * 0.05}>
+                  <div className="group flex h-full flex-col rounded-2xl border border-slate-200/80 bg-white p-6 shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-teal/40 hover:shadow-lift">
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="flex size-11 items-center justify-center rounded-xl bg-navy text-teal-300 transition-colors duration-300 group-hover:bg-teal group-hover:text-navy-950">
+                        <Icon className="size-5" aria-hidden="true" />
+                      </span>
+                      <span className="rounded-full bg-teal/[0.08] px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-teal-700">
+                        {capability.tag}
+                      </span>
+                    </div>
+                    <h3 className="mt-4 font-display text-[17px] font-bold leading-snug text-navy">
+                      {capability.title}
+                    </h3>
+                    <p className="mt-2 flex-1 text-[13.5px] leading-relaxed text-slate-600">
+                      {capability.description}
+                    </p>
+                    <ul className="mt-4 flex flex-wrap gap-1.5 border-t border-slate-100 pt-4">
+                      {capability.points.map((point) => (
+                        <li
+                          key={point}
+                          className="inline-flex items-center gap-1.5 rounded-full bg-mist px-2.5 py-1 text-[11px] font-semibold text-slate-600"
+                        >
+                          <CheckCircle2
+                            className="size-3 text-teal-600"
+                            aria-hidden="true"
+                          />
+                          {point}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </Reveal>
+              );
+            })}
+          </div>
+
+          <Reveal delay={0.08} className="mt-8">
+            <p className="flex items-start gap-2 rounded-2xl border border-slate-200/80 bg-white/80 px-4 py-3.5 text-[12.5px] leading-relaxed text-slate-500">
+              <ShieldCheck
+                className="mt-0.5 size-4 shrink-0 text-teal-600"
+                aria-hidden="true"
+              />
+              AI-assisted outputs are decision support only. Verification
+              outcomes are based on source responses and reviewed by trained
+              analysts before they appear in a report.
+            </p>
+          </Reveal>
+        </div>
+      </section>
+
       {/* ================= SERVICES ================= */}
-      <section className="relative bg-mist py-20 sm:py-24">
+      <section className="relative bg-white py-20 sm:py-24">
         <div className="wrap">
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <Reveal>
@@ -311,11 +463,20 @@ export default function HomePage() {
               <Reveal key={service.slug} delay={index * 0.04}>
                 <Link
                   href={`/services/${service.slug}`}
-                  className="group flex h-full flex-col rounded-2xl border border-slate-200/80 bg-white p-6 shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-teal/40 hover:shadow-lift"
+                  className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-6 shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-teal/40 hover:shadow-lift"
                 >
-                  <span className="flex size-12 items-center justify-center rounded-xl bg-navy text-teal-300 transition-colors duration-300 group-hover:bg-teal group-hover:text-navy-950">
-                    <ServiceIcon name={service.icon} className="size-5.5" />
-                  </span>
+                  <span
+                    className="pointer-events-none absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-gradient-to-r from-teal to-teal/30 transition-transform duration-300 group-hover:scale-x-100"
+                    aria-hidden="true"
+                  />
+                  <div className="flex items-start justify-between gap-3">
+                    <span className="flex size-12 items-center justify-center rounded-xl bg-navy text-teal-300 transition-colors duration-300 group-hover:bg-teal group-hover:text-navy-950">
+                      <ServiceIcon name={service.icon} className="size-5.5" />
+                    </span>
+                    <span className="rounded-full bg-mist px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.1em] text-slate-500">
+                      {service.category}
+                    </span>
+                  </div>
                   <h3 className="mt-5 font-display text-[17px] font-bold leading-snug text-navy">
                     {service.title}
                   </h3>
@@ -335,7 +496,7 @@ export default function HomePage() {
           </div>
 
           <Reveal delay={0.1}>
-            <div className="mt-8 flex flex-col items-start justify-between gap-4 rounded-2xl border border-navy/10 bg-white p-6 shadow-card sm:flex-row sm:items-center sm:px-8">
+            <div className="mt-8 flex flex-col items-start justify-between gap-4 rounded-2xl border border-navy/10 bg-mist p-6 shadow-card sm:flex-row sm:items-center sm:px-8">
               <div className="flex items-start gap-3.5">
                 <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-teal/10 text-teal-700">
                   <Sparkles className="size-5" aria-hidden="true" />
@@ -359,6 +520,79 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* ================= SOLUTIONS BY TEAM ================= */}
+      <section className="bg-mist py-20 sm:py-24">
+        <div className="wrap">
+          <Reveal>
+            <SectionHeading
+              align="center"
+              eyebrow="Solutions by team"
+              title="One verification partner. Configured for the way your team hires."
+              description="Different teams carry different risk. We map checks to your roles, policies and workforce model — so every hire is screened proportionately and consistently."
+            />
+          </Reveal>
+
+          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {solutionTeams.map((team, index) => {
+              const Icon = solutionIcons[team.icon];
+              return (
+                <Reveal key={team.title} delay={(index % 3) * 0.05}>
+                  <div className="group flex h-full flex-col rounded-2xl border border-slate-200/80 bg-white p-6 shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-teal/40 hover:shadow-lift">
+                    <div className="flex items-center gap-3">
+                      <span className="flex size-11 items-center justify-center rounded-xl bg-teal/10 text-teal-700 transition-colors duration-300 group-hover:bg-teal group-hover:text-navy-950">
+                        <Icon className="size-5" aria-hidden="true" />
+                      </span>
+                      <span className="font-display text-[11px] font-extrabold uppercase tracking-[0.16em] text-slate-400">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                    </div>
+                    <h3 className="mt-4 font-display text-[18px] font-bold leading-snug text-navy">
+                      {team.title}
+                    </h3>
+                    <p className="mt-2 flex-1 text-[13.5px] leading-relaxed text-slate-600">
+                      {team.description}
+                    </p>
+                    <div className="mt-5 border-t border-slate-100 pt-4">
+                      <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400">
+                        Typical checks
+                      </p>
+                      <div className="mt-2 flex flex-wrap gap-1.5">
+                        {team.checks.map((check) => (
+                          <span
+                            key={check}
+                            className="inline-flex items-center gap-1.5 rounded-full bg-mist px-2.5 py-1 text-[11.5px] font-semibold text-charcoal"
+                          >
+                            <span
+                              className="size-1.5 rounded-full bg-teal"
+                              aria-hidden="true"
+                            />
+                            {check}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </Reveal>
+              );
+            })}
+          </div>
+
+          <Reveal delay={0.1}>
+            <div className="mt-10 flex flex-col items-center justify-center gap-3 text-center sm:flex-row sm:gap-5">
+              <p className="text-sm text-slate-600">
+                Not sure which package fits your roles?
+              </p>
+              <Button asChild variant="navy">
+                <Link href="/contact">
+                  Talk to our team
+                  <ArrowRight className="size-4" aria-hidden="true" />
+                </Link>
+              </Button>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
       {/* ================= WHY CHOOSE ================= */}
       <section className="bg-white py-20 sm:py-24">
         <div className="wrap">
@@ -375,7 +609,7 @@ export default function HomePage() {
               const Icon = differentiatorIcons[item.icon];
               return (
                 <Reveal key={item.title} delay={(index % 4) * 0.05}>
-                  <div className="group h-full rounded-2xl border border-slate-200/80 bg-white p-6 shadow-[0_1px_2px_rgba(11,22,48,0.03)] transition-all duration-300 hover:border-teal/35 hover:shadow-card">
+                  <div className="group h-full rounded-2xl border border-slate-200/80 bg-white p-6 shadow-[0_1px_2px_rgba(11,22,48,0.03)] transition-all duration-300 hover:-translate-y-1 hover:border-teal/35 hover:shadow-card">
                     <span className="flex size-11 items-center justify-center rounded-xl bg-mist text-navy transition-colors duration-300 group-hover:bg-teal/10 group-hover:text-teal-700">
                       <Icon className="size-5" aria-hidden="true" />
                     </span>
@@ -397,7 +631,7 @@ export default function HomePage() {
       <section className="relative overflow-hidden bg-navy py-20 text-white sm:py-24">
         <div className="bg-grid pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
         <div
-          className="pointer-events-none absolute -right-32 top-1/4 size-[440px] rounded-full bg-teal/10 blur-[110px]"
+          className="animate-drift pointer-events-none absolute -right-32 top-1/4 size-[440px] rounded-full bg-teal/10 blur-[110px]"
           aria-hidden="true"
         />
         <div className="wrap relative">
@@ -407,7 +641,7 @@ export default function HomePage() {
                 dark
                 eyebrow="How our verification process works"
                 title="A clear six-stage process, from requirement to report."
-                description="Structured coordination at every step — so you know what is being checked, what is pending and what the final report reflects."
+                description="Structured coordination at every step — so you know what is being checked, what is pending, where AI assists and what the final report reflects."
               />
             </Reveal>
             <Reveal delay={0.1}>
@@ -428,9 +662,9 @@ export default function HomePage() {
             <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-8 lg:gap-y-10">
               {processStages.map((stage, index) => (
                 <Reveal key={stage.number} delay={(index % 3) * 0.06}>
-                  <div className="relative">
+                  <div className="group relative">
                     <div className="flex items-center gap-3">
-                      <span className="relative z-10 flex size-12 items-center justify-center rounded-full border border-teal/40 bg-navy font-display text-sm font-extrabold text-teal-300 shadow-[0_0_0_6px_rgba(11,22,48,1)]">
+                      <span className="relative z-10 flex size-12 items-center justify-center rounded-full border border-teal/40 bg-navy font-display text-sm font-extrabold text-teal-300 shadow-[0_0_0_6px_rgba(11,22,48,1)] transition-colors duration-300 group-hover:border-teal group-hover:bg-teal group-hover:text-navy-950">
                         {stage.number}
                       </span>
                       <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-teal-400">
@@ -500,7 +734,7 @@ export default function HomePage() {
         <div className="wrap grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
           <Reveal>
             <SectionHeading
-              eyebrow="Technology & quality approach"
+              eyebrow="Quality & outcomes"
               title="Structured workflows, careful review and honest outcomes."
               description="We combine organised case coordination with disciplined quality checks so that every report is accurate, consistent and easy to act on."
             />
@@ -563,7 +797,7 @@ export default function HomePage() {
                 {outcomeExamples.map((item) => (
                   <div
                     key={item.label}
-                    className="rounded-xl border border-slate-200/80 bg-mist/60 p-4"
+                    className="rounded-xl border border-slate-200/80 bg-mist/60 p-4 transition-colors duration-300 hover:border-teal/30 hover:bg-white"
                   >
                     <span
                       className={`inline-flex rounded-full px-2.5 py-1 text-[11px] font-bold ring-1 ring-inset ${item.tone}`}

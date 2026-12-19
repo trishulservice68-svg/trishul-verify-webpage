@@ -3,6 +3,7 @@ import { Inter, Manrope } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { ConsultationModal } from "@/components/consultation-modal";
 import { site } from "@/lib/site";
 
 const inter = Inter({
@@ -158,6 +159,7 @@ export default function RootLayout({
           {children}
         </main>
         <SiteFooter />
+        <ConsultationModal />
       </body>
     </html>
   );

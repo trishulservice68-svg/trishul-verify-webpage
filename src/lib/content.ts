@@ -375,6 +375,16 @@ export const faqs: Faq[] = [
     answer:
       "Request a consultation through our contact form or email us at contact@trishulverify.com. We will discuss your roles, locations and verification requirements, and propose a package configuration that fits your screening policy.",
   },
+  {
+    question: "How does Trishul Verify use AI in background verification?",
+    answer:
+      "We use AI-assisted tools to support our verification workflow — for example, helping read candidate-provided documents, compare declared details for inconsistencies and organise follow-ups. These tools are designed to assist our team and improve consistency; they do not replace verification with the relevant source.",
+  },
+  {
+    question: "Are AI-assisted findings reported automatically?",
+    answer:
+      "No. AI-assisted outputs act as a prompt for closer review. Trained verification analysts examine flagged items, coordinate with the relevant source and document the confirmed outcome. Reports are based on source confirmation and quality review.",
+  },
 ];
 
 export const operatingPrinciples = [
@@ -414,3 +424,236 @@ export const operatingPrinciples = [
       "We set realistic expectations, explain dependencies and keep clients informed about pending items and clarifications.",
   },
 ];
+
+export type AiCapabilityIcon =
+  | "scan"
+  | "fileCheck"
+  | "workflow"
+  | "userCheck"
+  | "shield"
+  | "lock";
+
+export type AiCapability = {
+  tag: string;
+  title: string;
+  description: string;
+  points: [string, string, string];
+  icon: AiCapabilityIcon;
+};
+
+export const aiCapabilities: AiCapability[] = [
+  {
+    icon: "fileCheck",
+    tag: "Document intelligence",
+    title: "Structured document reading",
+    description:
+      "AI-assisted extraction helps convert candidate-provided documents into structured fields, reducing manual data entry and highlighting details that need a closer look.",
+    points: ["Key-field extraction", "Mismatch flagging", "Analyst verification"],
+  },
+  {
+    icon: "scan",
+    tag: "CV consistency",
+    title: "CV and profile cross-checks",
+    description:
+      "Declared employment dates, designations and qualifications are compared across the CV and supporting information to surface inconsistencies for review.",
+    points: ["Employment timeline checks", "Qualification comparison", "Discrepancy summaries"],
+  },
+  {
+    icon: "workflow",
+    tag: "Orchestration",
+    title: "Coordinated verification workflows",
+    description:
+      "Every check follows a tracked workflow with clear ownership, structured follow-ups and status visibility across multiple sources and verification modes.",
+    points: ["Check-wise status tracking", "Follow-up discipline", "Clear escalation paths"],
+  },
+  {
+    icon: "userCheck",
+    tag: "Human review",
+    title: "Analyst-led verification",
+    description:
+      "AI-assisted signals are decision support, not conclusions. Trained verification analysts review every flagged item and confirm outcomes with the relevant source.",
+    points: ["Source-confirmed findings", "Flagged items reviewed", "Documented rationale"],
+  },
+  {
+    icon: "shield",
+    tag: "Quality assurance",
+    title: "Structured quality gates",
+    description:
+      "Findings are reconciled against declared details and checked for consistency, completeness and clear outcome categorisation before any report is released.",
+    points: ["Pre-release review", "Outcome categorisation", "Limitations recorded"],
+  },
+  {
+    icon: "lock",
+    tag: "Privacy & audit",
+    title: "Consent-led data handling",
+    description:
+      "Information is collected only after consent, used only for the agreed checks and handled through restricted access with a clear record of scope, sources and outcomes.",
+    points: ["Consent before checks", "Purpose limitation", "Audit-ready records"],
+  },
+];
+
+export type AiPipelineStage = {
+  step: string;
+  tag: string;
+  title: string;
+  description: string;
+};
+
+export const aiPipelineStages: AiPipelineStage[] = [
+  {
+    step: "01",
+    tag: "Consent first",
+    title: "Consent & structured intake",
+    description:
+      "Candidate details and authorisation are captured in a standardised format before any verification activity begins.",
+  },
+  {
+    step: "02",
+    tag: "AI-assisted",
+    title: "AI-assisted consistency checks",
+    description:
+      "Declared details are compared across documents and records to surface mismatches that warrant closer attention.",
+  },
+  {
+    step: "03",
+    tag: "Verify",
+    title: "Source verification",
+    description:
+      "Checks are routed to employers, institutions and authorised channels with tracked follow-ups and escalation.",
+  },
+  {
+    step: "04",
+    tag: "Human review",
+    title: "Analyst review",
+    description:
+      "Trained analysts examine flagged items, reconcile findings and document what the relevant source has confirmed.",
+  },
+  {
+    step: "05",
+    tag: "Report",
+    title: "Quality review & report",
+    description:
+      "Findings pass through a quality review and are delivered with clear outcomes and limitations noted.",
+  },
+];
+
+export type SolutionTeam = {
+  title: string;
+  description: string;
+  checks: string[];
+  icon:
+    | "briefcase"
+    | "users"
+    | "landmark"
+    | "factory"
+    | "clipboardCheck"
+    | "sparkles";
+};
+
+export const solutionTeams: SolutionTeam[] = [
+  {
+    icon: "briefcase",
+    title: "HR & Talent Acquisition",
+    description:
+      "Role-based verification packages with consent-led candidate communication and clear status visibility for recruiting teams.",
+    checks: ["Identity", "Employment", "Education"],
+  },
+  {
+    icon: "users",
+    title: "Staffing & Recruitment Agencies",
+    description:
+      "Repeatable screening across client mandates, configured to each client's policy and shareable with authorised representatives.",
+    checks: ["Identity", "Address", "Employment"],
+  },
+  {
+    icon: "landmark",
+    title: "BFSI & Compliance Teams",
+    description:
+      "Deeper screening for fiduciary and regulated roles, including role-relevant credit and database checks where lawful and authorised.",
+    checks: ["Employment", "Criminal record", "Credit"],
+  },
+  {
+    icon: "factory",
+    title: "Plant, Field & Facility Teams",
+    description:
+      "High-volume, distributed screening with physical address verification and documented field observations where required.",
+    checks: ["Identity", "Address", "Employment"],
+  },
+  {
+    icon: "clipboardCheck",
+    title: "Procurement & Vendor Management",
+    description:
+      "Structured due diligence on vendors and third parties to support responsible onboarding and ongoing risk review.",
+    checks: ["Vendor due diligence", "Database screening"],
+  },
+  {
+    icon: "sparkles",
+    title: "Growing Businesses & Startups",
+    description:
+      "Simple, scalable screening for early teams and fast hiring — from foundational checks to deeper packages as you grow.",
+    checks: ["Identity", "Education", "CV validation"],
+  },
+];
+
+export type ResponsibleAiPrinciple = {
+  title: string;
+  description: string;
+};
+
+export const responsibleAiPrinciples: ResponsibleAiPrinciple[] = [
+  {
+    title: "Human accountability",
+    description:
+      "AI-assisted tools support our analysts — they do not make hiring decisions or replace verification at source.",
+  },
+  {
+    title: "Source-confirmed outcomes",
+    description:
+      "Reported findings are based on source responses and documented review, not on automated inference alone.",
+  },
+  {
+    title: "Transparency with clients",
+    description:
+      "We explain how checks are performed, what each outcome means and any limitations that apply to the report.",
+  },
+  {
+    title: "Purpose limitation",
+    description:
+      "Candidate information is used only for the agreed verification scope and is not repurposed for unrelated purposes.",
+  },
+  {
+    title: "Data minimisation",
+    description:
+      "We collect only the information needed for the selected checks and handle it through restricted-access processes.",
+  },
+  {
+    title: "Client oversight",
+    description:
+      "Clients remain responsible for their hiring decisions and can review documented findings with our team.",
+  },
+];
+
+export const technologyFaqs: Faq[] = [
+  {
+    question: "How does Trishul Verify use AI in background verification?",
+    answer:
+      "We use AI-assisted tools to support our verification workflow — for example, helping read candidate-provided documents, compare declared details for inconsistencies and organise follow-ups. These tools are designed to assist our team and improve consistency; they do not replace verification with the relevant source.",
+  },
+  {
+    question: "Are AI-assisted findings included in reports automatically?",
+    answer:
+      "No. AI-assisted outputs act as a prompt for closer review. Trained verification analysts examine flagged items, coordinate with the relevant source and document the confirmed outcome. Reports are based on source confirmation and quality review.",
+  },
+  {
+    question: "Does AI replace human verification analysts?",
+    answer:
+      "No. Our process is human-led and technology-enabled. Analysts remain accountable for verifying information, applying judgment to discrepancies and preparing reports that clearly state what was confirmed and any limitations.",
+  },
+  {
+    question:
+      "How is candidate data protected when technology tools are used?",
+    answer:
+      "Candidate information is collected only after consent, used only for the agreed checks and accessed only by authorised personnel. We apply restricted-access practices and handle documents confidentially throughout the verification lifecycle.",
+  },
+];
+

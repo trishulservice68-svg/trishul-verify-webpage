@@ -3,10 +3,13 @@ import Link from "next/link";
 import {
   ArrowRight,
   CheckCircle2,
+  ClipboardCheck,
   FileText,
   Mail,
   MessageSquareText,
   ShieldCheck,
+  Sparkles,
+  UserCheck,
 } from "lucide-react";
 import { PageHero } from "@/components/page-hero";
 import { Reveal } from "@/components/reveal";
@@ -205,6 +208,77 @@ export default function HowItWorksPage() {
                   {site.email}
                 </a>
               </div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* AI-assisted */}
+      <section className="relative overflow-hidden bg-navy py-16 text-white sm:py-20">
+        <div
+          className="bg-grid pointer-events-none absolute inset-0 opacity-60"
+          aria-hidden="true"
+        />
+        <div
+          className="animate-drift-slow pointer-events-none absolute -left-24 top-1/3 size-[380px] rounded-full bg-teal/10 blur-[100px]"
+          aria-hidden="true"
+        />
+        <div className="wrap relative grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr]">
+          <Reveal>
+            <SectionHeading
+              dark
+              eyebrow="AI-assisted at every step"
+              title="Technology supports the process. People own the outcome."
+              description="Across these six stages, AI-assisted tools help compare declared details, surface inconsistencies and coordinate follow-ups — while trained analysts confirm every finding at source and review every report."
+            />
+            <div className="mt-7">
+              <Button asChild variant="outlineLight">
+                <Link href="/technology">
+                  Explore AI &amp; technology
+                  <ArrowRight className="size-4" aria-hidden="true" />
+                </Link>
+              </Button>
+            </div>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <div className="grid gap-3 sm:grid-cols-2">
+              {[
+                {
+                  icon: Sparkles,
+                  title: "Earlier signals",
+                  text: "Consistency checks flag mismatches before source follow-up.",
+                },
+                {
+                  icon: UserCheck,
+                  title: "Analyst review",
+                  text: "Flagged items are reviewed by trained verification analysts.",
+                },
+                {
+                  icon: ShieldCheck,
+                  title: "Source-confirmed",
+                  text: "Outcomes rest on what the employer, institution or source confirms.",
+                },
+                {
+                  icon: ClipboardCheck,
+                  title: "Quality gate",
+                  text: "Findings are reconciled and reviewed before release.",
+                },
+              ].map((item) => (
+                <div
+                  key={item.title}
+                  className="rounded-2xl border border-white/10 bg-white/[0.05] p-5"
+                >
+                  <span className="flex size-10 items-center justify-center rounded-xl bg-teal/15 text-teal-300">
+                    <item.icon className="size-[18px]" aria-hidden="true" />
+                  </span>
+                  <h3 className="mt-3.5 font-display text-[15.5px] font-bold text-white">
+                    {item.title}
+                  </h3>
+                  <p className="mt-1.5 text-[13px] leading-relaxed text-slate-400">
+                    {item.text}
+                  </p>
+                </div>
+              ))}
             </div>
           </Reveal>
         </div>
